@@ -1,0 +1,207 @@
+# False Positive Patterns for Search Engine Discovery
+#
+# These referrers look like search engines but are NOT
+# Organized by category for easy maintenance
+
+version: "1.0.0"
+last_updated: "2026-04-14"
+
+categories:
+  # Category 1: Google Tracking/Syndication (HIGHEST PRIORITY)
+  - name: "GOOGLE_TRACKING"
+    priority: 1
+    description: "Google tracking and syndication domains that contain 'search' but aren't search engines"
+    patterns:
+      - 'syndicatedsearch\.goog'
+      - 'googlesyndication\.com'
+      - 'googleadservices\.com'
+      - 'doubleclick\.net'
+      - 'google-analytics\.com'
+      - 'googletagmanager\.com'
+    examples:
+      - domain: "syndicatedsearch.goog"
+        clicks: 14678
+        reason: "Google tracking domain, not a search engine"
+
+  # Category 2: Security/Safe Browsing Features
+  - name: "SECURITY_BROWSER"
+    priority: 1
+    description: "Browser security features that use 'search' in URLs"
+    patterns:
+      - 'browsing-protection'
+      - 'safe-browsing'
+      - 'safesearch\.norton'
+      - 'securesearch\.'
+      - 'mcafee.*safesearch'
+    examples:
+      - domain: "browsing-protection.google.com"
+        clicks: 5432
+        reason: "Chrome safe browsing feature, not search"
+
+  # Category 3: ISP Search Portals
+  - name: "ISP_PORTAL"
+    priority: 1
+    description: "ISP-provided search portals (not general search engines)"
+    patterns:
+      - 'comcast\.net.*search'
+      - 'att\.net.*search'
+      - 'verizon\.net.*search'
+      - 'charter\.net.*search'
+      - 'cox\.net.*search'
+      - 'optimum\.net.*search'
+    examples:
+      - domain: "search.comcast.net"
+        clicks: 2156
+        reason: "Comcast ISP portal, not general search"
+
+  # Category 4: Internal Company Search
+  - name: "INTERNAL_COMPANY"
+    priority: 1
+    description: "Our own or partner internal search tools"
+    patterns:
+      - 'expedia\.com.*search'
+      - 'hotels\.com.*search'
+      - 'vrbo\.com.*search'
+      - 'egencia\.com.*search'
+      - 'hotwire\.com.*search'
+      - 'travelocity\.com.*search'
+      - 'orbitz\.com.*search'
+      - 'internal\.search'
+    examples:
+      - domain: "www.expedia.com/search"
+        clicks: 18934
+        reason: "Our own site search, not external referrer"
+
+  # Category 5: People/Address Search
+  - name: "PEOPLE_SEARCH"
+    priority: 2
+    description: "People/address search engines (not general web search)"
+    patterns:
+      - 'whitepages\.com'
+      - 'yellowpages\.com'
+      - 'peoplesearch'
+      - 'spokeo\.com'
+      - 'pipl\.com'
+      - 'intelius\.com'
+      - 'beenverified\.com'
+      - '411\.com'
+    examples:
+      - domain: "www.whitepages.com"
+        clicks: 867
+        reason: "People search, not general web search"
+
+  # Category 6: Travel Search Aggregators
+  - name: "TRAVEL_AGGREGATOR"
+    priority: 2
+    description: "Travel-specific search engines (domain-specific, not general)"
+    patterns:
+      - 'kayak\.com'
+      - 'skyscanner\.com'
+      - 'momondo\.com'
+      - 'cheapflights\.com'
+      - 'hipmunk\.com'
+      - 'tripadvisor\.com.*search'
+      - 'booking\.com.*search'
+      - 'priceline\.com.*search'
+    examples:
+      - domain: "www.kayak.com"
+        clicks: 12453
+        reason: "Travel search aggregator, already a known referrer"
+
+  # Category 7: E-commerce Site Search
+  - name: "ECOMMERCE_SEARCH"
+    priority: 2
+    description: "E-commerce site-specific search (not general search)"
+    patterns:
+      - 'amazon\.com.*search'
+      - 'ebay\.com.*search'
+      - 'walmart\.com.*search'
+      - 'target\.com.*search'
+      - 'etsy\.com.*search'
+      - 'alibaba\.com.*search'
+      - 'aliexpress\.com.*search'
+    examples:
+      - domain: "www.amazon.com/s?k=hotels"
+        clicks: 3421
+        reason: "Amazon product search, not general web search"
+
+  # Category 8: App-Internal Search
+  - name: "APP_INTERNAL"
+    priority: 2
+    description: "Mobile app internal search views"
+    patterns:
+      - 'com\.google\.android\.googlequicksearchbox'
+      - 'com\.apple\.mobilesafari'
+      - 'app\.internal\.search'
+      - 'webview\.search'
+    examples:
+      - domain: "com.google.android.googlequicksearchbox"
+        clicks: 24446
+        reason: "Android app internal WebView, not external referrer"
+
+  # Category 9: Development/Testing
+  - name: "DEV_TEST"
+    priority: 3
+    description: "Development and testing domains"
+    patterns:
+      - 'localhost'
+      - '127\.0\.0\.1'
+      - '\.local'
+      - '\.dev'
+      - '\.test'
+      - 'staging\..*search'
+      - 'dev\..*search'
+    examples:
+      - domain: "localhost:3000/search"
+        clicks: 12
+        reason: "Development environment"
+
+  # Category 10: Browser Extensions
+  - name: "BROWSER_EXTENSION"
+    priority: 3
+    description: "Browser extension search bars"
+    patterns:
+      - 'chrome-extension://'
+      - 'moz-extension://'
+      - 'safari-extension://'
+      - 'extension\.search'
+    examples:
+      - domain: "chrome-extension://abcd1234/search"
+        clicks: 234
+        reason: "Browser extension, not web search engine"
+
+  # Category 11: Content Aggregator Internal Search
+  - name: "CONTENT_SITE"
+    priority: 3
+    description: "Content sites with internal search (not general search engines)"
+    patterns:
+      - 'reddit\.com.*search'
+      - 'pinterest\.com.*search'
+      - 'youtube\.com.*search'
+      - 'twitter\.com.*search'
+      - 'instagram\.com.*search'
+      - 'facebook\.com.*search'
+      - 'linkedin\.com.*search'
+    examples:
+      - domain: "www.reddit.com/search"
+        clicks: 5678
+        reason: "Reddit internal search, not general web search"
+
+# Usage Notes:
+# - Priority 1: Always exclude (these are definitely NOT search engines)
+# - Priority 2: Probably exclude (domain-specific search, not general)
+# - Priority 3: Consider excluding (low volume or edge cases)
+
+# Continuous Improvement:
+# When you discover a new false positive during monthly review:
+# 1. Add the pattern to the appropriate category above
+# 2. Add an example with clicks and reason
+# 3. Commit to Git with explanation
+# 4. Next month's run will automatically exclude it
+
+# Example commit message:
+# "chore: Add newsite.com to travel aggregators false positives
+#
+# Discovered in May 2026 run: newsite.com appeared with 2,341 clicks
+# Manual verification: It's a hotel price comparison site, not general search
+# Category: TRAVEL_AGGREGATOR"

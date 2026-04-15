@@ -1,0 +1,46 @@
+# Python Requirements for Referrer Classification Validator
+# Version: 1.0.0
+
+# Core dependencies
+PyYAML>=6.0
+requests>=2.28.0
+urllib3>=1.26.0
+
+# Data handling
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Trino database connectivity
+presto-python-client>=0.8.3
+
+# HTML parsing (for web search results)
+beautifulsoup4>=4.11.0
+lxml>=4.9.0
+
+# SSL/TLS handling
+certifi>=2022.12.0
+pyOpenSSL>=22.1.0
+
+# DNS lookups
+dnspython>=2.3.0
+
+# Command line interface
+argparse>=1.4.0
+
+# Testing (optional but recommended)
+pytest>=7.2.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+
+# Code quality (optional)
+black>=23.1.0
+flake8>=6.0.0
+mypy>=1.0.0
+
+# Documentation (optional)
+sphinx>=5.3.0
+sphinx-rtd-theme>=1.2.0
+
+# Development (optional)
+ipython>=8.10.0
+jupyter>=1.0.0

@@ -1,0 +1,81 @@
+# Input Configuration for Search Engine Discovery
+#
+# This configures WHERE to get the referrer data from
+
+input:
+  # Type of input source
+  # Options: csv, trino_query, api
+  type: csv
+
+  # CSV file configuration
+  file: "data/direct_traffic.csv"
+
+  # Column mapping - map your CSV columns to framework columns
+  columns:
+    referrer: "referrer_url"      # Column containing referrer URL
+    traffic: "ec_count"            # Column containing traffic/click count
+    users: "unique_users"          # Column containing unique user count (optional)
+
+  # Filters (optional)
+  filters:
+    min_traffic: 10                # Minimum traffic to consider (ignore low volume)
+
+---
+
+# Alternative: Trino Query Input
+# Uncomment and modify this section to query directly from Trino
+
+# input:
+#   type: trino_query
+#
+#   connection:
+#     host: "trino.expedia.com"
+#     port: 443
+#     catalog: "egdp_prod_marketing"
+#     schema: "marketing"
+#     auth: "kerberos"
+#
+#   query: |
+#     SELECT
+#       referrer_url,
+#       SUM(ec_count) as total_clicks,
+#       COUNT(DISTINCT user_id) as unique_users
+#     FROM performance_eg_seo_classified_aggregate
+#     WHERE channel = 'Direct'
+#       AND date_key BETWEEN '2026-04-01' AND '2026-04-30'
+#       AND referrer_url IS NOT NULL
+#       AND referrer_url != ''
+#     GROUP BY referrer_url
+#     HAVING total_clicks > 10
+#     ORDER BY total_clicks DESC
+#
+#   columns:
+#     referrer: "referrer_url"
+#     traffic: "total_clicks"
+#     users: "unique_users"
+
+---
+
+# Alternative: API Input
+# Uncomment and modify this section to fetch from an API
+
+# input:
+#   type: api
+#
+#   endpoint: "https://api.example.com/referrers"
+#   method: "GET"
+#
+#   auth:
+#     type: "bearer"
+#     token_env: "API_TOKEN"  # Environment variable containing API token
+#
+#   params:
+#     start_date: "2026-04-01"
+#     end_date: "2026-04-30"
+#     channel: "Direct"
+#     min_traffic: 10
+#
+#   columns:
+#     referrer: "url"
+#     traffic: "clicks"
+#     users: "users"
